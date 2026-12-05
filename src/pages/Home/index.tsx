@@ -37,8 +37,8 @@ export function Home(){
                     <Logo />
                 </>}
                 right={<>
-                <Button onClick={handleThemeChange} className={styles['theme-button']} color="transparent" icon={nextThemeIcon[theme]} />
-                <Button className={styles['new-list-button']} color="primary" icon={<Plus/>} text="Nova lista"/>
+                <Button onClick={handleThemeChange} className={styles['theme-button']} color="transparent" icon={nextThemeIcon[theme]} aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'} title={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}/>
+                <Button className={styles['new-list-button']} color="primary" icon={<Plus/>} text="Nova lista" aria-label="Criar nova lista" title="Criar nova lista"/>
                 </>}
             />
 

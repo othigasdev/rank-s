@@ -46,3 +46,12 @@
     cursor: not-allowed; 
     filter: none; 
 }
+
+.transparent:hover { 
+    filter: none; 
+    background: var(--superficie-2); 
+}
+
+.transparent:active { 
+    filter: brightness(60%);
+}
