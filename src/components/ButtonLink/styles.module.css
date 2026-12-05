@@ -1,0 +1,58 @@
+.button {
+    border: none;
+    background: var(--primaria);
+    color: var(--texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+    font-size: 1.6rem;
+    gap: 1rem;
+    text-decoration: none;
+}
+
+.button svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.button:hover{
+    filter: brightness(80%);
+}
+
+.button:active{
+    filter: brightness(60%);
+}
+
+.primary {
+    background: var(--primaria);
+    color: var(--sobre-primaria);
+}
+
+.secundary {
+    background: var(--superficie-2);
+    color: var(--texto);
+}
+
+.transparent {
+    background: transparent;
+    color: var(--texto);
+}
+
+.button:disabled { 
+    opacity: 0.45; 
+    cursor: not-allowed; 
+    filter: none; 
+}
+
+.transparent:hover { 
+    filter: none; 
+    background: var(--superficie-2); 
+}
+
+.transparent:active { 
+    filter: brightness(60%);
+}
