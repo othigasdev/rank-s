@@ -8,11 +8,9 @@ type ButtonProps = {
 
 export function Button({icon, color="primary", text, className,...props}:ButtonProps){
     return (
-        <>
             <button type="button" className={`${styles.button} ${styles[color]} ${className ?? ''}`} {...props}>
                 {icon}
                 {text}
             </button>
-        </>
     )
 }
