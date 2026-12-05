@@ -5,9 +5,9 @@
   display: flex;
   align-items: center;
   gap: 1.6rem;
-  height: 6.4rem;
   background: var(--fundo);
   border-bottom: 1px solid var(--borda);
+  padding: 2rem 3.2rem;
 }
 
 .left {

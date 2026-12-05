@@ -13,5 +13,4 @@ body {
     font-family: var(--fonte-corpo);
     background: var(--fundo);
     color: var(--texto);
-    padding: 2rem 3.2rem;
 }
