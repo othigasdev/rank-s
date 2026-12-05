@@ -1,11 +1,11 @@
 import './styles/theme.css'
 import './styles/global.css'
-import { Home } from './pages/Home'
+import { Router } from './routes/Router'
 
 export function App() {
   return (
     <>
-      <Home />
+      <Router />
     </>
   )
 }
