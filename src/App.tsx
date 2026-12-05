@@ -5,6 +5,8 @@ export function App() {
   return (
     <>
       <h1>Começando</h1>
+      <div>
+      </div>
     </>
   )
 }
