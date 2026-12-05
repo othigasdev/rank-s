@@ -6,10 +6,10 @@ type ButtonProps = {
     text?: string
 } & React.ComponentProps<"button">
 
-export function Button({icon, color="primary", text, ...props}:ButtonProps){
+export function Button({icon, color="primary", text, className,...props}:ButtonProps){
     return (
         <>
-            <button type="button" className={`${styles.button} ${styles[color]}`}  {...props}>
+            <button type="button" className={`${styles.button} ${styles[color]} ${className ?? ''}`} {...props}>
                 {icon}
                 {text}
             </button>
