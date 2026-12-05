@@ -1,0 +1,24 @@
+export type Item = {
+  id: number
+  title: string
+  cover: string | null
+  color: string | null
+  score: number | null
+}
+
+export type Tier = { 
+    id: string; 
+    label: string; 
+    color: string; 
+    itemIds: number[] 
+}
+
+export type TierList = {
+  id: string
+  title: string
+  createdAt: number
+  updatedAt: number
+  tiers: Tier[]
+  pool: number[]
+  items: Record<number, Item>
+}
