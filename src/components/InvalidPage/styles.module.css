@@ -1,0 +1,11 @@
+.container{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 3.2rem 2.4rem;
+    text-align: center;
+    color: var(--texto);
+}
