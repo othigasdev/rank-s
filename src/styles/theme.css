@@ -1,0 +1,55 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fundo: #121019;
+  --superficie: #1C1826;
+  --superficie-2: #262033;
+  --borda: #332B44;
+  --texto: #F4F1FA;
+  --texto-2: #A49DB8;
+  --primaria: #8B5CF6;
+  --primaria-suave: #2A1F45;
+  --primaria-texto: #C4B5FD;
+  --sobre-primaria: #FFFFFF;
+  --perigo: #F87171;
+  --overlay: rgb(7 6 11 / 0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --fundo: #F7F5FC;
+  --superficie: #FFFFFF;
+  --superficie-2: #EEEAF7;
+  --borda: #DDD6EC;
+  --texto: #1A1625;
+  --texto-2: #6B6480;
+  --primaria: #7C3AED;
+  --primaria-suave: #EDE5FF;
+  --primaria-texto: #6D28D9;
+  --sobre-primaria: #FFFFFF;
+  --perigo: #DC2626;
+  --overlay: rgb(26 22 37 / 0.6);
+}
+
+:root {
+  --tier-s: #FF7F7F;
+  --tier-a: #FFBF7F;
+  --tier-b: #FFDF7F;
+  --tier-c: #BFFF7F;
+  --tier-d: #7FBFFF;
+  --tier-nova: #9A9AA8;
+  --tier-letra: #1A1625;
+
+  --fonte-titulo: "Anton", Impact, sans-serif;
+  --fonte-corpo: "Manrope", system-ui, sans-serif;
+
+  --raio-cartao: 8px;
+  --raio-botao: 10px;
+  --raio-faixa: 12px;
+  --raio-painel: 16px;
+  --raio-modal: 20px;
+
+  --sombra-modal: 0 24px 64px rgb(0 0 0 / 0.45);
+  --sombra-arrasto: 0 18px 36px rgb(0 0 0 / 0.55);
+  --sombra-flutuante: 0 10px 28px rgb(77 26 179 / 0.45);
+}
