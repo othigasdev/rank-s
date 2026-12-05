@@ -1,0 +1,14 @@
+.circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--superficie);
+    border-radius: 50%;
+    color: var(--perigo);
+}
+
+.circle svg {
+    width: 4rem;
+    height: 4rem;
+}
