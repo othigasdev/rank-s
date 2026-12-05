@@ -1,0 +1,20 @@
+.logo { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+.hexagono { 
+    fill: none; 
+    stroke: var(--primaria); 
+    stroke-width: 3; 
+    stroke-linejoin: round; 
+}
+.letra { 
+    fill: var(--primaria-texto); 
+    font-family: var(--fonte-titulo); 
+}
+.nome { 
+    font-family: var(--fonte-titulo); 
+    color: var(--texto); 
+    line-height: 1; 
+}
