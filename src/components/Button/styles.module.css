@@ -1,7 +1,7 @@
 .button {
     border: none;
     background: var(--primaria);
-    color: var(--sobre-primaria);
+    color: var(--texto);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -19,11 +19,11 @@
     height: 2rem;
 }
 
-button:hover{
+.button:hover{
     filter: brightness(80%);
 }
 
-button:active{
+.button:active{
     filter: brightness(60%);
 }
 
@@ -34,10 +34,16 @@ button:active{
 
 .secundary {
     background: var(--superficie-2);
-    color: var(--sobre-primaria);
+    color: var(--texto);
 }
 
 .transparent {
     background: transparent;
-    color: var(--sobre-primaria);
+    color: var(--texto);
+}
+
+.button:disabled { 
+    opacity: 0.45; 
+    cursor: not-allowed; 
+    filter: none; 
 }
