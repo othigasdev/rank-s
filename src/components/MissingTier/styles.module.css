@@ -1,0 +1,35 @@
+.faixa {
+    display: flex;
+    width: 100%;
+    max-width: 40rem;
+    min-height: 12.4rem;
+    background: var(--superficie);
+    border-radius: var(--raio-faixa);
+    overflow: hidden;
+}
+
+.rotulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 9.6rem;
+    background: var(--tier-nova);
+    color: var(--tier-letra);
+    font-family: var(--fonte-titulo);
+    font-size: 5.6rem;
+    line-height: 1;
+}
+
+.cartoes {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0.8rem;
+}
+
+.vaga {
+    width: 7.2rem;
+    height: 10.8rem;
+    border: 2px dashed var(--borda);
+    border-radius: var(--raio-cartao);
+}
