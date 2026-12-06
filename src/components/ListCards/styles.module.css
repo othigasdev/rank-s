@@ -15,6 +15,10 @@
     border-color: var(--primaria);
 }
 
+.card:active:not(:has(.actions:active)) {
+    filter: brightness(80%);
+}
+
 .miniTierList {
     min-width: 0;
 }
