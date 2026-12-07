@@ -29,7 +29,7 @@ export function Home() {
             </section>
             <section className={styles.section}>
                 <h2 className={styles.titulo2}>Começar de um modelo</h2>
-                <p className={styles.subtitulo}>Cada modelo já traz 30 manhwas em Sem classificação. Você só ranqueia.</p>
+                <p className={styles.subtitulo}>Cada modelo já traz 30 manhwas em Sem classificação.</p>
                 <div className={styles.modelos}>
                     {templates.map((template, index) => (
                         <Template
