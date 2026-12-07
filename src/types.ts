@@ -22,3 +22,8 @@ export type TierList = {
   pool: number[]
   items: Record<number, Item>
 }
+
+export type Library = {
+  order: string[]
+  lists: Record<string, TierList>
+}
