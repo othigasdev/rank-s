@@ -2,7 +2,11 @@ import { Plus } from "lucide-react"
 import { Button } from "../Button"
 import styles from "./styles.module.css"
 
-export function FirstTierList(){
+type FirstTierListProps = {
+    onCreate: () => void
+}
+
+export function FirstTierList({onCreate}: FirstTierListProps){
     return (
         <div className={styles.container}>
             <div className={styles.tiers}>
@@ -24,7 +28,7 @@ export function FirstTierList(){
             </div>
             <h1 className={styles.titulo}>Monte sua primeira tier list</h1>
             <p className={styles.subtitulo}>Busque manhwas na AniList e arraste cada um para a faixa que ele merece.</p>
-            <Button color="primary" icon={<Plus/>} text="Criar minha primeira tier list" />
+            <Button onClick={onCreate} color="primary" icon={<Plus/>} text="Criar minha primeira tier list" />
         </div>
     )
 }
