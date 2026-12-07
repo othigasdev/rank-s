@@ -1,0 +1,56 @@
+.container { 
+    padding: 3.2rem 2.4rem; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-painel);
+    min-height: 30vh;
+    gap: 1.4rem;
+}
+
+.tiers {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    font-family: var(--fonte-titulo);
+    color: #1A1625;
+    font-size: 2.4rem
+}
+
+.tier {
+    width: 4.8rem;
+    height: 4.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--raio-botao);
+}
+
+.tier-s{
+    background-color: var(--tier-s);
+}
+.tier-a{
+    background-color: var(--tier-a);
+}
+.tier-b{
+    background-color: var(--tier-b);
+}
+.tier-c{
+    background-color: var(--tier-c);
+}
+.tier-d{
+    background-color: var(--tier-d);
+}
+
+.titulo{
+    color: var(--texto);
+    font-size: 2.4rem;
+}
+
+.subtitulo {
+    color: var(--texto-2);
+    font-size: 1.6arem;
+}
