@@ -1,56 +1,59 @@
-.container { 
-    padding: 3.2rem 2.4rem; 
+.container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    gap: 1.6rem;
+    padding: 4.8rem 2.4rem;
+    text-align: center;
     background-color: var(--superficie);
     border: 1px solid var(--borda);
-    border-radius: var(--raio-painel);
-    min-height: 30vh;
-    gap: 1.4rem;
+    border-radius: var(--raio-modal);
 }
 
 .tiers {
     display: flex;
-    flex-direction: row;
-    gap: 2rem;
-    font-family: var(--fonte-titulo);
-    color: #1A1625;
-    font-size: 2.4rem
+    gap: 0.8rem;
 }
 
 .tier {
-    width: 4.8rem;
-    height: 4.8rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    place-items: center;
+    width: 5.2rem;
+    height: 5.2rem;
     border-radius: var(--raio-botao);
+    font-family: var(--fonte-titulo);
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--tier-letra);
 }
 
-.tier-s{
+.tier-s {
     background-color: var(--tier-s);
 }
-.tier-a{
+
+.tier-a {
     background-color: var(--tier-a);
 }
-.tier-b{
+
+.tier-b {
     background-color: var(--tier-b);
 }
-.tier-c{
+
+.tier-c {
     background-color: var(--tier-c);
 }
-.tier-d{
+
+.tier-d {
     background-color: var(--tier-d);
 }
 
-.titulo{
+.titulo {
+    font-size: 2.2rem;
+    font-weight: 700;
     color: var(--texto);
-    font-size: 2.4rem;
 }
 
 .subtitulo {
+    font-size: 1.5rem;
     color: var(--texto-2);
-    font-size: 1.6arem;
 }
