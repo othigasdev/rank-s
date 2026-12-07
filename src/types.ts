@@ -8,8 +8,8 @@ export type Item = {
 
 export type Tier = { 
     id: string; 
-    label: string; 
-    color: string; 
+    label: string
+    color: string
     itemIds: number[] 
 }
 
@@ -26,4 +26,16 @@ export type TierList = {
 export type Library = {
   order: string[]
   lists: Record<string, TierList>
+}
+
+export type TierTemplate = {
+    id: string
+    title: string
+    description: string
+    label: string
+    variables: {
+        sort: string[]
+        status?: "FINISHED" | "RELEASING"
+        startDateGreater?: number
+    }
 }
