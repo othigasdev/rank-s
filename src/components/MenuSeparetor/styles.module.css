@@ -1,0 +1,5 @@
+.separador {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 0.4rem 0;
+}
