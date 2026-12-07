@@ -1,14 +1,46 @@
+import { useEffect, useRef, useState } from "react"
 import type { TierList } from "../../types"
 import { timeAgo } from "../../utils/formatDate"
 import { MiniTierList } from "../MiniTierList"
 import styles from "./styles.module.css"
+import { Button } from "../Button"
+import { DropDownMenu } from "../DropDownMenu"
+import { Copy, Pencil, Trash } from "lucide-react"
+import { MenuSeparator } from "../MenuSeparetor"
 
 type ListCardsProps ={
     list: TierList
 }
 
-
 export function ListCards({list}: ListCardsProps){
+    const [openMenu, setOpenMenu] = useState(false)
+
+    function handleOpenMenu(){
+        setOpenMenu(!openMenu)
+    }
+
+    const menuRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        if (!openMenu) return
+
+        function handleClickFora(event: MouseEvent) {
+            if (!menuRef.current?.contains(event.target as Node)) {
+                setOpenMenu(false)
+            }
+        }
+        function handleEsc(event: KeyboardEvent) {
+            if (event.key === "Escape") setOpenMenu(false)
+        }
+
+        document.addEventListener("mousedown", handleClickFora)
+        document.addEventListener("keydown", handleEsc)
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickFora)
+            document.removeEventListener("keydown", handleEsc)
+        }
+    }, [openMenu])
 
     return (
         <div key={list.id} className={styles.card}>
@@ -23,7 +55,15 @@ export function ListCards({list}: ListCardsProps){
                     </p>
                 </div>
                 <div className={styles.actions}>
-                    <p>...</p>
+                    <button className={styles.trigger} onClick={handleOpenMenu}>...</button>
+                    {openMenu && (
+                        <DropDownMenu>
+                            <Button className={styles.item} icon={<Pencil/>} text="Renomear" color="transparent" />
+                            <Button className={styles.item} icon={<Copy />} text="Duplicar" color="transparent" />
+                            <MenuSeparator/>
+                            <Button className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
+                        </DropDownMenu>
+                    )}
                 </div>
             </div>
         </div>
