@@ -1,15 +1,43 @@
-.container { 
-    padding: 3.2rem 2.4rem; 
+.container {
+    width: 100%;
+    max-width: 180rem;
+    margin: 0 auto;
+    padding: 3.2rem 2.4rem 6.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4.8rem;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
 .titulo {
     font-size: 3.6rem;
     font-weight: 800;
+    line-height: 1.15;
+    color: var(--texto);
+}
+
+.titulo2 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--texto);
 }
 
 .subtitulo {
-    font-size: 1.6rem;
-    font-style: (--fonte-corpo);
-    color: var(--texto-2);
+    margin-top: 0.6rem;
     margin-bottom: 2rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--texto-2);
+}
+
+.modelos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 1.6rem;
 }
