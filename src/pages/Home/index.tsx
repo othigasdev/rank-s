@@ -22,6 +22,9 @@ export function Home() {
     function handleCreateTierlist(){
         dispatch({ type: "CREATE_LIST", payload: { list: createList() } })
     }
+    function handleDeleteList(id: string) {
+        dispatch({ type: "DELETE_LIST", payload: { id } })
+    }
 
     useEffect(() => {
         saveLibrary(library)
@@ -39,7 +42,7 @@ export function Home() {
             <section className={styles.section}>
                 <h1 className={styles.titulo}>Minhas tier lists</h1>
                 <p className={styles.subtitulo}>Suas listas ficam salvas neste navegador. Abra uma para continuar ranqueando.</p>
-                <MyLists library={library} onDelete={()=>{}} onCreate={handleCreateTierlist} />
+                <MyLists library={library} onDelete={handleDeleteList} onCreate={handleCreateTierlist} />
             </section>
             <section className={styles.section}>
                 <h2 className={styles.titulo2}>Começar de um modelo</h2>

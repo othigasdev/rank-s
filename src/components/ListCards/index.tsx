@@ -10,9 +10,10 @@ import { MenuSeparator } from "../MenuSeparetor"
 
 type ListCardsProps ={
     list: TierList
+    onDelete: (id: string) => void
 }
 
-export function ListCards({list}: ListCardsProps){
+export function ListCards({list, onDelete}: ListCardsProps){
     const [openMenu, setOpenMenu] = useState(false)
 
     function handleOpenMenu(){
@@ -54,14 +55,14 @@ export function ListCards({list}: ListCardsProps){
                         {Object.keys(list.items).length} {Object.keys(list.items).length === 1 ? 'manhwa' : 'manhwas'}, editada {timeAgo(list.updatedAt)}
                     </p>
                 </div>
-                <div className={styles.actions}>
+                <div className={styles.actions} ref={menuRef}>
                     <button className={styles.trigger} onClick={handleOpenMenu}>...</button>
                     {openMenu && (
                         <DropDownMenu>
                             <Button className={styles.item} icon={<Pencil/>} text="Renomear" color="transparent" />
                             <Button className={styles.item} icon={<Copy />} text="Duplicar" color="transparent" />
                             <MenuSeparator/>
-                            <Button className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
+                            <Button onClick={()=> onDelete(list.id)} className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
                         </DropDownMenu>
                     )}
                 </div>

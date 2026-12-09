@@ -2,12 +2,11 @@ import { NewListCard } from "../NewListCard"
 import { ListCards } from "../ListCards"
 import styles from "./styles.module.css"
 import { FirstTierList } from "../FirstTierList"
-import { Button } from "../Button"
 import type { Library } from "../../types"
 
 type MyListsProps = {
     onCreate: () => void,
-    onDelete: () => void,
+    onDelete: (id: string) => void,
     library: Library
 }
 
@@ -21,7 +20,7 @@ export function MyLists({onCreate, library, onDelete}:MyListsProps){
         <div className={styles.grade}>
             <NewListCard onCreate={onCreate} />
             {library.order.map((id) => (
-                <ListCards key={id} list={library.lists[id]} />
+                <ListCards onDelete={onDelete} key={id} list={library.lists[id]} />
             ))}
         </div>
     )
