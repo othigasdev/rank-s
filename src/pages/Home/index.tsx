@@ -9,37 +9,23 @@ import { Template } from "../../components/Template";
 import { buildTemplates } from "../../state/templates";
 import { mockLists } from "../../mocks/manwhaListMock";
 import { loadLibrary, saveLibrary, STORAGE_KEY } from "../../state/storage";
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { createList } from "../../state/defaults";
+import { listReducer } from "../../state/listReducer";
 
 const templates = buildTemplates()
 const mockItems = mockLists.flatMap((list) => Object.values(list.items))
 
 export function Home() {
-    const [library, setLibrary] = useState(loadLibrary)
+    const [library, dispatch] = useReducer(listReducer, null, loadLibrary)
 
     function handleCreateTierlist(){
-        const newList = createList()
-        const updatedLibrary = { order: [newList.id, ...library.order], lists: {...library.lists,  [newList.id]: newList }}
-        setLibrary(updatedLibrary)
-        saveLibrary(updatedLibrary)
-    }
-
-    function limparTudo() {
-        localStorage.removeItem(STORAGE_KEY)
-        setLibrary({ order: [], lists: {} })
+        dispatch({ type: "CREATE_LIST", payload: { list: createList() } })
     }
 
     useEffect(() => {
-        if (localStorage.getItem(STORAGE_KEY) !== null) return
-
-        const mock = {
-            order: mockLists.map((list) => list.id),
-            lists: Object.fromEntries(mockLists.map((list) => [list.id, list])),
-        }
-        saveLibrary(mock)
-        setLibrary(mock)
-    }, [])
+        saveLibrary(library)
+    }, [library])
 
     return (<>
         <Header
@@ -53,7 +39,7 @@ export function Home() {
             <section className={styles.section}>
                 <h1 className={styles.titulo}>Minhas tier lists</h1>
                 <p className={styles.subtitulo}>Suas listas ficam salvas neste navegador. Abra uma para continuar ranqueando.</p>
-                <MyLists library={library} onDelete={limparTudo} onCreate={handleCreateTierlist} />
+                <MyLists library={library} onDelete={()=>{}} onCreate={handleCreateTierlist} />
             </section>
             <section className={styles.section}>
                 <h2 className={styles.titulo2}>Começar de um modelo</h2>

@@ -23,7 +23,6 @@ export function MyLists({onCreate, library, onDelete}:MyListsProps){
             {library.order.map((id) => (
                 <ListCards key={id} list={library.lists[id]} />
             ))}
-            <Button onClick={onDelete} text="Mock"/>
         </div>
     )
     
