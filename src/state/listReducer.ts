@@ -39,6 +39,25 @@ export function listReducer(state: Library, action: ListActions): Library {
                 lists: { ...state.lists, [id]: listRenamed },
             }
         }
+        case "DUPLICATE_LIST": {
+            const { id, newId, now } = action.payload
+            const list = state.lists[id]
+            if (!list) return state
+        
+            const listDuplicated = {
+                ...list,
+                id: newId,
+                title: `${list.title} (cópia)`,
+                createdAt: now,
+                updatedAt: now,
+            }
+        
+            const index = state.order.indexOf(id)
+        
+            return {
+                order: state.order.toSpliced(index + 1, 0, newId),
+                lists: { ...state.lists, [newId]: listDuplicated },
+            }
+        }
     }
-    return state
 }

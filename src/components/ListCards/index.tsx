@@ -11,10 +11,11 @@ import { MenuSeparator } from "../MenuSeparetor"
 type ListCardsProps ={
     list: TierList
     onDelete: (id: string) => void
+    onDuplicate: (id: string) => void
     onRename: (id: string, title: string) => void,
 }
 
-export function ListCards({list, onDelete, onRename}: ListCardsProps){
+export function ListCards({list, onDelete, onRename, onDuplicate}: ListCardsProps){
     const [openMenu, setOpenMenu] = useState(false)
     const [editing, setEditing] = useState(false)
     const [newTitle, setNewTitle] = useState("")
@@ -107,7 +108,7 @@ export function ListCards({list, onDelete, onRename}: ListCardsProps){
                     {openMenu && (
                         <DropDownMenu>
                             <Button onClick={startRename} className={styles.item} icon={<Pencil/>} text="Renomear" color="transparent" />
-                            <Button className={styles.item} icon={<Copy />} text="Duplicar" color="transparent" />
+                            <Button onClick={()=> onDuplicate(list.id)} className={styles.item} icon={<Copy />} text="Duplicar" color="transparent" />
                             <MenuSeparator/>
                             <Button onClick={()=> onDelete(list.id)} className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
                         </DropDownMenu>

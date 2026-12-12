@@ -31,6 +31,10 @@ export function Home() {
         dispatch({ type: "RENAME_LIST", payload: { id, title, now: Date.now() } })
     }
 
+    function handleDuplicateList(id: string) {
+        dispatch({ type: "DUPLICATE_LIST", payload: { id, newId: crypto.randomUUID(), now: Date.now() } })
+    }
+
     useEffect(() => {
         saveLibrary(library)
     }, [library])
@@ -52,6 +56,7 @@ export function Home() {
                     onDelete={handleDeleteList} 
                     onCreate={handleCreateTierlist} 
                     onRename={handleRenameList}
+                    onDuplicate={handleDuplicateList}
                 />
             </section>
             <section className={styles.section}>
