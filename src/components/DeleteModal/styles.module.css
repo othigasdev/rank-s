@@ -1,0 +1,25 @@
+.texto {
+    margin-top: 0.8rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--texto-2);
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    margin-top: 2.4rem;
+}
+
+.buttons > * {
+    padding: 1rem 1.6rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.excluir.excluir {
+    background: var(--perigo);
+    color: var(--sobre-primaria);
+}
+

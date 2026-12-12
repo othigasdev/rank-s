@@ -7,6 +7,7 @@ import { Button } from "../Button"
 import { DropDownMenu } from "../DropDownMenu"
 import { Copy, Pencil, Trash } from "lucide-react"
 import { MenuSeparator } from "../MenuSeparetor"
+import { DeleteModal } from "../DeleteModal"
 
 type ListCardsProps ={
     list: TierList
@@ -17,11 +18,21 @@ type ListCardsProps ={
 
 export function ListCards({list, onDelete, onRename, onDuplicate}: ListCardsProps){
     const [openMenu, setOpenMenu] = useState(false)
+    const [opeModal, setOpenModal] = useState(false)
     const [editing, setEditing] = useState(false)
     const [newTitle, setNewTitle] = useState("")
 
     function handleOpenMenu(){
         setOpenMenu(!openMenu)
+    }
+
+    function handleDeleteModal(){
+        setOpenMenu(false)
+        setOpenModal(true)
+    }
+
+    function handleCloseModal(){
+        setOpenModal(false)
     }
 
     const menuRef = useRef<HTMLDivElement>(null)
@@ -77,7 +88,7 @@ export function ListCards({list, onDelete, onRename, onDuplicate}: ListCardsProp
         }
     }, [openMenu])
 
-    return (
+    return (<>
         <div key={list.id} className={styles.card}>
             <div className={styles.miniTierList}>
                 <MiniTierList list={list} />
@@ -110,11 +121,14 @@ export function ListCards({list, onDelete, onRename, onDuplicate}: ListCardsProp
                             <Button onClick={startRename} className={styles.item} icon={<Pencil/>} text="Renomear" color="transparent" />
                             <Button onClick={()=> onDuplicate(list.id)} className={styles.item} icon={<Copy />} text="Duplicar" color="transparent" />
                             <MenuSeparator/>
-                            <Button onClick={()=> onDelete(list.id)} className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
+                            <Button onClick={handleDeleteModal} className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
                         </DropDownMenu>
                     )}
                 </div>
             </div>
         </div>
-    )
+        {opeModal && (
+            <DeleteModal onClose={handleCloseModal} onDelete={onDelete} list={list}/>
+        )}
+    </>)
 }
