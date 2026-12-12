@@ -8,8 +8,8 @@ import { MyLists } from "../../components/MyLists";
 import { Template } from "../../components/Template";
 import { buildTemplates } from "../../state/templates";
 import { mockLists } from "../../mocks/manwhaListMock";
-import { loadLibrary, saveLibrary, STORAGE_KEY } from "../../state/storage";
-import { useEffect, useReducer, useState } from "react";
+import { loadLibrary, saveLibrary } from "../../state/storage";
+import { useEffect, useReducer } from "react";
 import { createList } from "../../state/defaults";
 import { listReducer } from "../../state/listReducer";
 
@@ -22,8 +22,13 @@ export function Home() {
     function handleCreateTierlist(){
         dispatch({ type: "CREATE_LIST", payload: { list: createList() } })
     }
+
     function handleDeleteList(id: string) {
         dispatch({ type: "DELETE_LIST", payload: { id } })
+    }
+
+    function handleRenameList(id: string, title: string) {
+        dispatch({ type: "RENAME_LIST", payload: { id, title, now: Date.now() } })
     }
 
     useEffect(() => {
@@ -42,7 +47,12 @@ export function Home() {
             <section className={styles.section}>
                 <h1 className={styles.titulo}>Minhas tier lists</h1>
                 <p className={styles.subtitulo}>Suas listas ficam salvas neste navegador. Abra uma para continuar ranqueando.</p>
-                <MyLists library={library} onDelete={handleDeleteList} onCreate={handleCreateTierlist} />
+                <MyLists 
+                    library={library} 
+                    onDelete={handleDeleteList} 
+                    onCreate={handleCreateTierlist} 
+                    onRename={handleRenameList}
+                />
             </section>
             <section className={styles.section}>
                 <h2 className={styles.titulo2}>Começar de um modelo</h2>

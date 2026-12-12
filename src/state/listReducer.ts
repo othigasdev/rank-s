@@ -23,6 +23,22 @@ export function listReducer(state: Library, action: ListActions): Library {
                 lists,
             }
         }
+        case "RENAME_LIST": {
+            const { id, title, now } = action.payload
+            const list = state.lists[id]
+            if (!list) return state
+        
+            const listRenamed = {
+                ...list,
+                title: title.trim() || "Sem título",
+                updatedAt: now,
+            }   
+                 
+            return {
+                ...state,
+                lists: { ...state.lists, [id]: listRenamed },
+            }
+        }
     }
     return state
 }

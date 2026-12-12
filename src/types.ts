@@ -43,5 +43,5 @@ export type TierTemplate = {
 export type ListActions = 
   | { type: "CREATE_LIST", payload: { list: TierList } }
   | { type: "DUPLICATE_LIST", payload: {id: string} }
-  | { type: "RENAME_LIST", payload: {id: string, title: string} }
+  | { type: "RENAME_LIST", payload: {id: string, title: string, now: number} }
   | { type: "DELETE_LIST", payload: {id: string} }

@@ -11,16 +11,49 @@ import { MenuSeparator } from "../MenuSeparetor"
 type ListCardsProps ={
     list: TierList
     onDelete: (id: string) => void
+    onRename: (id: string, title: string) => void,
 }
 
-export function ListCards({list, onDelete}: ListCardsProps){
+export function ListCards({list, onDelete, onRename}: ListCardsProps){
     const [openMenu, setOpenMenu] = useState(false)
+    const [editing, setEditing] = useState(false)
+    const [newTitle, setNewTitle] = useState("")
 
     function handleOpenMenu(){
         setOpenMenu(!openMenu)
     }
 
     const menuRef = useRef<HTMLDivElement>(null)
+
+    const cancelRename = useRef(false)
+
+    function startRename() {
+        setNewTitle(list.title)
+        setEditing(true)
+        setOpenMenu(false)
+    }
+
+    function finishRename() {
+        if (cancelRename.current) {
+            cancelRename.current = false
+            setEditing(false)
+            return
+        }
+        if (newTitle !== list.title) {
+            onRename(list.id, newTitle)
+        }
+        setEditing(false)
+    }
+
+    function handleRenameKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+        if (event.key === "Enter") {
+            event.currentTarget.blur()
+        }
+        if (event.key === "Escape") {
+            cancelRename.current = true
+            event.currentTarget.blur()
+        }
+    }
 
     useEffect(() => {
         if (!openMenu) return
@@ -50,7 +83,21 @@ export function ListCards({list, onDelete}: ListCardsProps){
             </div>
             <div className={styles.label}>
                 <div className={styles.info}>
-                    <h3 className={styles.titulo}>{list.title}</h3>
+                    {editing ? (
+                        <input
+                            className={styles.tituloInput}
+                            value={newTitle}
+                            onChange={(e) => setNewTitle(e.target.value)}
+                            onKeyDown={handleRenameKeyDown}
+                            onBlur={finishRename}
+                            onFocus={(e) => e.currentTarget.select()}
+                            autoFocus
+                            maxLength={60}
+                            aria-label="Nome da lista"
+                        />
+                    ) : (
+                        <h3 className={styles.titulo}>{list.title}</h3>
+                    )}
                     <p className={styles.meta}>
                         {Object.keys(list.items).length} {Object.keys(list.items).length === 1 ? 'manhwa' : 'manhwas'}, editada {timeAgo(list.updatedAt)}
                     </p>
@@ -59,7 +106,7 @@ export function ListCards({list, onDelete}: ListCardsProps){
                     <button className={styles.trigger} onClick={handleOpenMenu}>...</button>
                     {openMenu && (
                         <DropDownMenu>
-                            <Button className={styles.item} icon={<Pencil/>} text="Renomear" color="transparent" />
+                            <Button onClick={startRename} className={styles.item} icon={<Pencil/>} text="Renomear" color="transparent" />
                             <Button className={styles.item} icon={<Copy />} text="Duplicar" color="transparent" />
                             <MenuSeparator/>
                             <Button onClick={()=> onDelete(list.id)} className={`${styles.item} ${styles.danger}`} icon={<Trash/>} text="Excluir" color="transparent" />
