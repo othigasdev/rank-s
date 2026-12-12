@@ -12,6 +12,7 @@ import { loadLibrary, saveLibrary } from "../../state/storage";
 import { useEffect, useReducer } from "react";
 import { createList } from "../../state/defaults";
 import { listReducer } from "../../state/listReducer";
+import { toast } from "sonner";
 
 const templates = buildTemplates()
 const mockItems = mockLists.flatMap((list) => Object.values(list.items))
@@ -21,18 +22,22 @@ export function Home() {
 
     function handleCreateTierlist(){
         dispatch({ type: "CREATE_LIST", payload: { list: createList() } })
+        toast.success("TierList criada com sucesso!")
     }
 
     function handleDeleteList(id: string) {
         dispatch({ type: "DELETE_LIST", payload: { id } })
+        toast.success("TierList excluída com sucesso!")
     }
 
     function handleRenameList(id: string, title: string) {
         dispatch({ type: "RENAME_LIST", payload: { id, title, now: Date.now() } })
+        toast.success("TierList renomeada com sucesso!")
     }
 
     function handleDuplicateList(id: string) {
         dispatch({ type: "DUPLICATE_LIST", payload: { id, newId: crypto.randomUUID(), now: Date.now() } })
+        toast.success("TierList duplicada com sucesso!")
     }
 
     useEffect(() => {

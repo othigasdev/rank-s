@@ -1,0 +1,36 @@
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 1.2rem;
+    box-shadow: var(--sombra-modal);
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-size: 1.4rem;
+    font-weight: 500;
+    width: fit-content;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+}
+
+.icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.icone svg {
+    display: block;
+}
+
+.titulo {
+    line-height: 1.3;
+}
+
+.sucesso svg { color: var(--primaria-texto); }
+.erro svg { color: var(--perigo); }
