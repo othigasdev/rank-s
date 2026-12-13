@@ -13,6 +13,9 @@ import { useEffect, useReducer } from "react";
 import { createList } from "../../state/defaults";
 import { listReducer } from "../../state/listReducer";
 import { toast } from "sonner";
+import { anilistRequest, SEARCH_QUERY } from "../../api/anilist";
+import type { PageResponse } from "../../types";
+import { toItem } from "../../utils/formatAnilistData";
 
 const templates = buildTemplates()
 const mockItems = mockLists.flatMap((list) => Object.values(list.items))
@@ -42,6 +45,12 @@ export function Home() {
     useEffect(() => {
         saveLibrary(library)
     }, [library])
+
+    useEffect(() => {
+        anilistRequest<PageResponse>(SEARCH_QUERY, { sort: ["POPULARITY_DESC"], perPage: 5 })
+            .then((data) => console.log(data.Page.media.map(toItem)))
+            .catch((erro) => console.error(erro))
+    }, [])
 
     return (<>
         <Header
