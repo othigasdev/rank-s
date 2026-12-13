@@ -45,3 +45,33 @@ export type ListActions =
   | { type: "DUPLICATE_LIST", payload: {id: string, newId: string, now: number} }
   | { type: "RENAME_LIST", payload: {id: string, title: string, now: number} }
   | { type: "DELETE_LIST", payload: {id: string} }
+
+export type AniListMedia = {
+  id: number
+  title: {
+    english: string | null
+    romaji: string | null
+  }
+  coverImage: {
+    large: string | null
+    color: string | null
+  }
+  averageScore: number | null
+}
+
+export type PageResponse = {
+  Page: {
+    pageInfo: {
+      hasNextPage: boolean
+    }
+    media: AniListMedia[]
+  }
+}
+
+export type SearchVariables = {
+  page?: number
+  perPage?: number
+  sort?: string[]
+  status?: "FINISHED" | "RELEASING"
+  startDateGreater?: number
+}
